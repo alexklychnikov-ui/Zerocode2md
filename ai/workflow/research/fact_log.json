@@ -1,0 +1,78 @@
+{
+  "version": "1.0.0",
+  "stage": "research",
+  "date": "2026-05-28",
+  "prompt_summary": "Конвертер урока Zerocoder (GetCourse) URL -> Markdown файл с именем из заголовка",
+  "facts": [
+    {
+      "id": "F1",
+      "source": "user_input",
+      "fact": "Вход: URL урока, например https://university.zerocoder.ru/pl/teach/control/lesson/view?id=343667586"
+    },
+    {
+      "id": "F2",
+      "source": "user_input",
+      "fact": "Выход: MD файл с именем 'Zerocoder - {заголовок урока}.md', пример: 'Zerocoder - OV05. Резюме, СП, КП.md'"
+    },
+    {
+      "id": "F3",
+      "source": "user_input",
+      "fact": "Учётные данные хранятся в .env (User/Password для платформы)"
+    },
+    {
+      "id": "F4",
+      "source": "user_screenshot",
+      "fact": "Заголовок урока в фиолетовом баннере: 'OV05. Резюме, СП, КП'; контент — текст с bold, списками, эмодзи"
+    },
+    {
+      "id": "F5",
+      "source": "web_fetch_login_page",
+      "fact": "Платформа — GetCourse; домен university.zerocoder.ru; без авторизации URL урока редиректит на страницу входа"
+    },
+    {
+      "id": "F6",
+      "source": "web_fetch_login_page",
+      "fact": "Страница входа: /cms/system/login; форма loginUserForm с полями email/password (JS-rendered xdget)"
+    },
+    {
+      "id": "F7",
+      "source": "yt-dlp_getcourseru_extractor",
+      "fact": "GetCourse login через POST processXdget: action, xdgetId (из state-login form), params[email], params[password], requestSimpleSign из window.requestSimpleSign"
+    },
+    {
+      "id": "F8",
+      "source": "login_page_html",
+      "fact": "На странице login присутствует window.requestSimpleSign и form.state-login с data-xdget-id"
+    },
+    {
+      "id": "F9",
+      "source": "repo_inspection",
+      "fact": "Проект Zerocode2md — greenfield: venv, ai/workflow шаблоны из MockupCreate, прикладного Python-кода нет"
+    },
+    {
+      "id": "F10",
+      "source": "getcourse_community",
+      "fact": "URL-паттерн урока: /pl/teach/control/lesson/view?id={numeric_id}; cookie-сессия PHPSESSID/PHPSESSID5"
+    }
+  ],
+  "ambiguities": [
+    {
+      "id": "A1",
+      "question": "Точные CSS-селекторы контента урока на university.zerocoder.ru (кастомная тема) — требуют проверки после авторизации",
+      "severity": "medium"
+    },
+    {
+      "id": "A2",
+      "question": "Login — email или username? GetCourse использует email в params[email]",
+      "severity": "low",
+      "assumption": "ZEROCODER_USER = email"
+    },
+    {
+      "id": "A3",
+      "question": "Нужно ли выгружать видео/вложения или только текстовый контент?",
+      "severity": "medium",
+      "assumption": "MVP: только текстовый контент урока (как на скриншоте)"
+    }
+  ],
+  "exit_gate": "all_facts_sourced_and_ambiguities_logged"
+}

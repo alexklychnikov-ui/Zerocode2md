@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "context": {
+    "system": "Zerocode2md CLI",
+    "actors": ["User"],
+    "external_systems": ["university.zerocoder.ru (GetCourse)"],
+    "scope": [
+      "Authenticate via .env credentials",
+      "Fetch lesson page by URL",
+      "Extract title and text content",
+      "Convert HTML to Markdown",
+      "Save file with Zerocoder - {title}.md naming"
+    ]
+  },
+  "containers": [
+    {
+      "name": "CLI Entry",
+      "tech": "Python argparse",
+      "responsibility": ["Parse lesson URL", "Orchestrate pipeline", "Report output path"]
+    },
+    {
+      "name": "Auth Service",
+      "tech": "requests.Session + GetCourse processXdget",
+      "responsibility": ["Load .env", "Login", "Maintain session cookies"]
+    },
+    {
+      "name": "Lesson Scraper",
+      "tech": "requests + BeautifulSoup",
+      "responsibility": ["Fetch lesson HTML", "Extract title", "Extract content block(s)"]
+    },
+    {
+      "name": "Markdown Converter",
+      "tech": "markdownify",
+      "responsibility": ["HTML to MD with headings, bold, lists", "Post-process whitespace"]
+    },
+    {
+      "name": "File Writer",
+      "tech": "pathlib",
+      "responsibility": ["Sanitize filename", "Write UTF-8 MD to output/"]
+    }
+  ],
+  "components": [
+    "main.py",
+    "auth.py",
+    "scraper.py",
+    "converter.py",
+    "config.py"
+  ]
+}

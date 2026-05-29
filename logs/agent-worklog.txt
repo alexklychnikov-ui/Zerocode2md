@@ -1,0 +1,15 @@
+﻿[2026-05-28 16:51] Bootstrap
+Source: C:\Python\Projects\MockupCreate
+Orchestrator template copied. Chat: /team-workflow - etapy research -> design -> planning -> coding.
+
+[2026-05-28] Zerocode2md MVP
+Prompt: URL uroka -> MD "Zerocoder - {title}.md"; .env User/Password; ssylki raznye, odna platforma.
+Done: src pipeline, .env, URL validation (view?id=, view/id/), 9 tests OK.
+
+[2026-05-29] Cloud Agents global setup (research)
+Prompt: nastroit Cursor dlya zapuska agenta v Cloud rezhime dlya vseh repozitoriev.
+Done: checklist po akkauntu/dashboard/IDE; net repo-level faylov; lokalnye repoz bez git remote ne podderzhivayutsya Cloud.
+
+[2026-05-29] Cloud multi-repo environment
+Prompt: proverit p.2 Personal Environment i rabota v odnom agente s 2+ repozitoriyami.
+Done: .cursor/environment.json + Dockerfile + cloud-install.sh v 5 GitHub repoz (Portfolio, AIAgent, Chat_Agent, DynamicsAX, Empty_ProxyNaive); nuzhen push v GitHub + sync Personal Environment v dashboard.

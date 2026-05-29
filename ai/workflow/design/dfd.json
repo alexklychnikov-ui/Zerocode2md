@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "processes": [
+    {
+      "id": "P1",
+      "name": "LoadConfig",
+      "inputs": [".env"],
+      "outputs": ["credentials", "base_url"]
+    },
+    {
+      "id": "P2",
+      "name": "Authenticate",
+      "inputs": ["credentials", "login_page_html"],
+      "outputs": ["authenticated_session"]
+    },
+    {
+      "id": "P3",
+      "name": "FetchLesson",
+      "inputs": ["authenticated_session", "lesson_url"],
+      "outputs": ["lesson_html"]
+    },
+    {
+      "id": "P4",
+      "name": "ParseContent",
+      "inputs": ["lesson_html"],
+      "outputs": ["title", "content_html"]
+    },
+    {
+      "id": "P5",
+      "name": "ConvertToMarkdown",
+      "inputs": ["title", "content_html"],
+      "outputs": ["markdown_text"]
+    },
+    {
+      "id": "P6",
+      "name": "WriteFile",
+      "inputs": ["markdown_text", "title"],
+      "outputs": ["output/*.md"]
+    }
+  ],
+  "data_stores": [
+    {"id": "D1", "name": ".env", "type": "secrets"},
+    {"id": "D2", "name": "output/", "type": "filesystem"}
+  ],
+  "external_entities": [
+    {"id": "E1", "name": "GetCourse API", "description": "university.zerocoder.ru"}
+  ]
+}

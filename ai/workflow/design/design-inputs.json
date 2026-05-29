@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "project": "Zerocode2md",
+  "goal": "CLI: URL урока GetCourse -> Markdown файл",
+  "inputs": {
+    "lesson_url": "https://university.zerocoder.ru/pl/teach/control/lesson/view?id=343667586",
+    "credentials": ".env: ZEROCODER_USER, ZEROCODER_PASSWORD"
+  },
+  "outputs": {
+    "markdown_file": "output/Zerocoder - {title}.md",
+    "filename_template": "Zerocoder - {title}.md"
+  },
+  "constraints": [
+    "MVP: один URL за запуск",
+    "Только текстовый контент урока",
+    "Секреты только в .env",
+    "Windows 10 совместимость"
+  ],
+  "assumptions": [
+    "GetCourse login API из yt-dlp совместим с university.zerocoder.ru",
+    "Контент доступен после session login через requests"
+  ]
+}

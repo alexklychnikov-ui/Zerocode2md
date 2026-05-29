@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "flows": [
+    {
+      "name": "HappyPath",
+      "steps": [
+        "User -> CLI: lesson URL",
+        "CLI -> Config: load ZEROCODER_USER, ZEROCODER_PASSWORD",
+        "CLI -> Auth: create session",
+        "Auth -> GetCourse: GET /cms/system/login",
+        "Auth -> GetCourse: POST processXdget login",
+        "CLI -> Scraper: fetch lesson URL with session",
+        "Scraper -> Parser: extract title + content HTML",
+        "Parser -> Converter: HTML to Markdown",
+        "Converter -> Writer: build filename Zerocoder - {title}.md",
+        "Writer -> User: saved path"
+      ]
+    },
+    {
+      "name": "AuthFailure",
+      "steps": [
+        "Auth -> CLI: raise AuthError",
+        "CLI -> User: message without password leak"
+      ]
+    },
+    {
+      "name": "NotLoggedIn",
+      "steps": [
+        "Scraper detects login redirect",
+        "CLI -> User: auth required error"
+      ]
+    }
+  ]
+}

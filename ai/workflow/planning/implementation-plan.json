@@ -1,0 +1,55 @@
+{
+  "version": "2.0.0",
+  "stage": "planning",
+  "global_gate_rule": "no_pass_no_next_stage",
+  "phases": [
+    {
+      "id": "PL-1",
+      "name": "Project scaffold",
+      "goal": "Структура проекта, зависимости, .env.example, .gitignore",
+      "acceptance": ["requirements.txt установлен", ".env.example создан", ".env в gitignore"],
+      "owner": "coder",
+      "reviewer": "devops"
+    },
+    {
+      "id": "PL-2",
+      "name": "GetCourse auth",
+      "goal": "Session login через processXdget",
+      "acceptance": ["Сессия создаётся без Playwright", "Ошибка при неверных credentials"],
+      "owner": "coder",
+      "reviewer": "security-expert"
+    },
+    {
+      "id": "PL-3",
+      "name": "Lesson scrape + parse",
+      "goal": "Fetch URL, извлечь title и content HTML",
+      "acceptance": ["Детект redirect на login", "Fallback селекторы для контента"],
+      "owner": "coder",
+      "reviewer": "qa"
+    },
+    {
+      "id": "PL-4",
+      "name": "HTML to Markdown",
+      "goal": "Конвертация с сохранением bold, lists, headings",
+      "acceptance": ["H1 = title", "markdownify или эквивалент"],
+      "owner": "coder",
+      "reviewer": "code-simplify-assessor"
+    },
+    {
+      "id": "PL-5",
+      "name": "CLI + file output",
+      "goal": "python -m src.main URL -> output/Zerocoder - {title}.md",
+      "acceptance": ["Sanitize filename для Windows", "UTF-8 output"],
+      "owner": "coder",
+      "reviewer": "qa"
+    },
+    {
+      "id": "PL-6",
+      "name": "Smoke test",
+      "goal": "Unit test converter; manual E2E после заполнения .env",
+      "acceptance": ["test_converter passes", "CLI help works"],
+      "owner": "qa",
+      "reviewer": "teamlead"
+    }
+  ]
+}

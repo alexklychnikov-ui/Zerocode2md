@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "env_contract": {
+    "ZEROCODER_USER": {"required": true, "description": "Email для входа"},
+    "ZEROCODER_PASSWORD": {"required": true, "description": "Пароль"},
+    "ZEROCODER_BASE_URL": {"required": false, "default": "https://university.zerocoder.ru"},
+    "ZEROCODER_OUTPUT_DIR": {"required": false, "default": "output"}
+  },
+  "getcourse_login": {
+    "method": "POST",
+    "url": "{base_url}/cms/system/login",
+    "content_type": "application/x-www-form-urlencoded",
+    "fields": {
+      "action": "processXdget",
+      "xdgetId": "regex from state-login form",
+      "params[action]": "login",
+      "params[url]": "{login_url}",
+      "params[object_type]": "cms_page",
+      "params[object_id]": -1,
+      "params[email]": "{ZEROCODER_USER}",
+      "params[password]": "{ZEROCODER_PASSWORD}",
+      "requestTime": "unix timestamp",
+      "requestSimpleSign": "from window.requestSimpleSign"
+    }
+  },
+  "cli_contract": {
+    "usage": "python -m src.main <lesson_url>",
+    "exit_codes": {
+      "0": "success",
+      "1": "error (auth, fetch, parse)"
+    }
+  },
+  "output_contract": {
+    "encoding": "utf-8",
+    "filename_pattern": "Zerocoder - {sanitized_title}.md",
+    "content_structure": "# {title}\\n\\n{converted_body}"
+  }
+}
